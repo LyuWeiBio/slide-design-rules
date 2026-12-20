@@ -21,10 +21,10 @@ An executable anti-slop rulebook for AI coding and design agents building **scie
 | Parameter | **Talk** (live presentation) | **Report** (pre-read, work report) |
 |---|---|---|
 | Whitespace | ~35–45% open canvas | ~20–30%; avoid >35% dead space on dense data or summary slides |
-| Word budget | 40–60 words max (or ~60–100 CJK chars) per content slide, never a prose wall | Self-contained structured points, tables, callouts; still cut first-draft copy by 30–50%; no prose walls |
+| Word budget | ~40 words target, 60-word hard cap (or ~60–100 CJK chars) per content slide, never a prose wall | Self-contained structured points, tables, callouts; still cut first-draft copy by 30–50%; no prose walls |
 | Body font | Recommended `18–20pt`, hard floor `14pt` | Recommended `14–16pt`, hard floor `14pt` |
 | Narrative arc | Assertion–evidence flow; ends on a substantive **Conclusions / Takeaways** slide, never a bare "Thank You" | **Executive Summary, answer first** (pyramid). Use SCQA internally only; **MUST NOT** print `Situation` or `Complication` as headers |
-| Decision slides | Optional | **MUST** include a Decision & Risk Audit (Section 5, archetype 5) whenever the report proposes a decision, migration, or resource commitment; omit on purely informational or descriptive reports |
+| Decision slides | Optional | Report decks that request a decision, prioritize actions, or evaluate execution risk **MUST** include a Decision & Risk Audit (Section 5, archetype 5); other Report decks **SHOULD** use Conclusions, Findings, or Recommendations slides instead |
 | Detail placement | Spoken narrative goes in **speaker notes**, not on the slide | Detail stays on the slide or in a labeled appendix; notes optional |
 | Pacing | ~1.5–2 min per slide | Readable in ~1–2 min per slide without a speaker |
 
@@ -47,7 +47,7 @@ An executable anti-slop rulebook for AI coding and design agents building **scie
 - **Default canvas for scientific and technical decks:** clean white (`#FFFFFF`, token `bg-canvas`), ~90% neutral grays, and **one primary accent** (`accent-primary`) reserved for the focal element.
 - **Default tokens:** `bg-canvas #FFFFFF`, `bg-surface #F3F4F6`, `border-subtle #E5E7EB`, `text-primary #111827`, `text-secondary #4B5563`; pick `accent-primary` with `≥4.5:1` contrast on white when used for text (e.g., `#1D4ED8`).
 - **MUST NOT** default to dark mode or neon-on-dark. Use dark slides **only** when the user explicitly requests them or a dark-room brand template requires them.
-- **Two color exceptions only:** (a) colorblind-safe categorical palettes (Okabe–Ito or Paul Tol) for multi-series scientific plots; (b) an established corporate brand template for business work reports.
+- **Palette exceptions:** (a) colorblind-safe categorical palettes (Okabe–Ito or Paul Tol) for multi-series scientific plots; (b) colorblind-safe sequential or diverging palettes (e.g., Viridis, Cividis, ColorBrewer diverging) **MAY** be used for continuous quantitative encodings such as heatmaps, expression matrices, and correlation matrices; (c) an established corporate brand template for business work reports.
 - **Typeface:** one clean sans-serif throughout (monospace **MAY** be used for code, sequences, paths, identifiers). Do not mix serif and sans unless a brand template requires it.
 - **Render-safe fonts:** verify installed fonts in the rendering environment first (e.g., `fc-list`). On Linux or LibreOffice, prefer `Liberation Sans` (metric-compatible with Arial), `Carlito` (metric-compatible with Calibri), `Inter`, or `Noto Sans CJK`; use `Arial`, `Helvetica`, or `Calibri` only if confirmed installed in the renderer.
 - **Weight by format:**
@@ -82,9 +82,9 @@ An executable anti-slop rulebook for AI coding and design agents building **scie
 - **Evidence integrity (where applicable):** simplification **MUST NOT** remove the evidence needed to interpret the claim. Keep what the claim requires: sample size (`n`) or eval-set size; uncertainty (SD, SEM, 95% CI, IQR, error bars); statistical test or decision threshold when claiming significance or superiority; boundary conditions, negative findings, limitations; concise method or dataset provenance in a readable footer. Not every results slide has all of these; omit only what does not exist for that claim. Every quantitative claim in a title **MUST** have visible evidence on its slide.
 - **Charts and figures:**
   - Every chart slide **MUST** state its so-what.
-  - Simple business or summary bar, line, and scatter plots: **native editable PPTX charts**.
-  - Scientific plots requiring error bars, replicate overlays, statistical brackets, or specialized encodings (volcano, violin, Kaplan–Meier, heatmap, sequence logo): **vector (SVG or EMF)** or **≥300 dpi PNG** generated from code (save the plotting script alongside the deck), with alt text.
-  - No 3D, heavy shadows, or redundant gridlines. Mute comparators to neutral gray; apply `accent-primary` to the focal series.
+  - Prefer **native editable PPTX charts** **only when** they preserve exact axis scales, error bars, statistical annotations, replicate overlays, and all required scientific encodings.
+  - Otherwise, and for specialized encodings (volcano, violin, Kaplan–Meier, heatmap, sequence logo), export **vector (SVG or EMF)** or **≥300 dpi PNG** from code (save the plotting script alongside the deck), with alt text.
+  - No 3D, heavy shadows, or redundant gridlines. In charts with a **single focal series**, mute comparators to neutral gray and apply `accent-primary` to the focal series; multi-series equal-comparison plots keep a colorblind-safe categorical palette plus a second non-color cue.
   - Direct labels for ≤4 series; label axes with units; full-scale axes for bounded metrics; explicitly annotate any truncated or log axis.
 
 **Archetypes (structural defaults):**
@@ -123,7 +123,7 @@ Agents **MUST NOT** ship draft 1 unverified.
    - PPTX: `soffice --headless --convert-to pdf deck.pptx && pdftoppm -png -r 150 deck.pdf slide`. HTML: headless-browser screenshots of each slide.
    - Inspect every rendered page for: (1) overflow, clipping, overlap; (2) margins and gaps; (3) alignment across same-type slides; (4) leftover placeholders (search extracted slide text or XML for `TBD`, `TODO`, `Lorem`, `ILLUSTRATIVE`); (5) contrast and legibility, including chart text and table cells.
    - After any fix, **re-render and re-inspect** the affected slides.
-   - If no renderer is available in the environment, state explicitly that visual QA was not run and list the unverified checks.
+   - If rendering or visual inspection is unavailable in the environment, explicitly report that visual QA was not completed and list the unverified checks; agents **MUST NOT** claim the deck was visually verified.
 
 **Subtraction and QA prompt (use after draft 1):**
 > Audit this deck against SLIDES.md. Confirm the profile choice. Run the ghost-deck test on titles only (excluding cover and section dividers). Remove filler copy, eyebrow labels, title underlines, decorative boxes, emojis, decorative gradients. Render every slide to PNG and inspect for overflow, overlap, margin and gap violations, and placeholders. Verify contrast, font floors (body 14pt, essential footers 12pt, chart text 12pt), title length, table caps, and that all applicable evidence (n, uncertainty, limitations, axis units, method footers) remains.
