@@ -1,14 +1,18 @@
 # slide-design-rules
 
-An executable anti-slop design rulebook (`SLIDES.md`) for AI coding and design agents creating **Scientific, Technical, and Work-Report Slide Decks**.
+An executable anti-slop rulebook (`SLIDES.md`) for AI coding and design agents building **scientific, technical, and work-report slide decks**.
 
 ## What It Covers
 
-[`SLIDES.md`](./SLIDES.md) defines scoped, constraint-leveled (`MUST` / `SHOULD` / `MAY`) rules specifically for 16:9 presentations:
-- **Anti-Slop Bans & Data Provenance** — eliminates web-card clutter, gradients, eyebrow labels, title underlines, emojis, 3D charts, and fabricated data; separates draft `[TBD]` markers and teaching examples from final evidence
-- **Accessibility, Canvas & Projection Legibility** — defines canonical 16:9 canvas units (`13.333 × 7.5 in` in `pt` vs. `1920 × 1080 px` scaled HTML), enforces WCAG AA contrast (`≥4.5:1` / `≥3:1`), and sets single-threshold font and geometry floors (`≥14pt` body, `≥12pt` essential footers, cut-or-split over shrinking)
-- **Dual Density Profiles** — separates **Live Talk** (sparse, high whitespace, conclusions ending) from **Pre-Read / Work Report** (denser, answer-first executive summary, decision audit)
-- **Evidence Integrity, Archetypes & Mandatory Visual QA** — ghost-deck title tests, conditional scientific evidence protection (`where applicable`), native vs. ≥300 dpi scientific chart rules, 5 slide archetypes, and mandatory render-and-inspect visual QA
+[`SLIDES.md`](./SLIDES.md) defines scoped, constraint-leveled (`MUST` / `SHOULD` / `MAY`) rules for 16:9 presentations:
+- **Talk vs. Report profiles** (agent selects before building): **Talk** for live presentations (~35–45% whitespace, 40–60 words max, `18–20pt` body, assertion–evidence flow, Conclusions slide, narrative in speaker notes). **Report** for pre-reads and work reports (~20–30% whitespace, denser self-contained slides, `14–16pt` body, answer-first Executive Summary, Decision & Risk Audit). Hard body floor is `14pt` in both. If unspecified, the agent infers the profile and states it in the pre-build brief.
+- **White-canvas, single-accent baseline:** `#FFFFFF` canvas, ~90% neutral grays, one `accent-primary`. Dark or neon-on-dark themes only on explicit request or brand-template need. Exceptions: colorblind-safe palettes (Okabe–Ito, Paul Tol) for multi-series plots, and corporate brand templates for business reports.
+- **Native editable PPTX by default** (`pptxgenjs` or `python-pptx`); single-file `1920 × 1080 px` HTML for live code, demos, or browser delivery; image-only PPTX is banned unless requested.
+- **Anti-slop bans and data provenance:** no gradients, eyebrow labels, title underlines, emojis, 3D charts, or fabricated data; `[TBD]` is draft-only; fictional examples are for layout teaching only.
+- **Legibility and geometry:** WCAG AA contrast (`≥4.5:1` / `≥3:1`), font floors (`≥14pt` body, `≥12pt` essential footers, `11pt` appendix-only), cut or split instead of shrinking, `≥0.5 in` margins, `≥0.3 in` gaps.
+- **Evidence, charts, and QA:** ghost-deck title test, conditional evidence integrity (where applicable), native vs. vector or ≥300 dpi charts, 5 archetypes, streamlined workflow with optional 2-Gate Mode for high-stakes decks, and mandatory render-and-inspect visual QA.
+
+**Design basis:** synthesized from widely used open-source PPTX, HTML, academic, and consulting-style agent skills for slide generation, with their points of agreement made mandatory and their disagreements resolved into explicit, opinionated defaults.
 
 ## Installation & Usage with AI Coding and Design Agents
 
@@ -28,7 +32,7 @@ git submodule add https://github.com/LyuWeiBio/slide-design-rules.git docs/slide
 **In `AGENTS.md` (Codex and multi-agent repos):**
 ```markdown
 ## Slide Deck Rules
-Before creating or modifying any presentation slides (PPTX, Keynote, Google Slides, or HTML), read and follow `SLIDES.md` (adjust path if placed in a subfolder).
+Before creating or modifying any presentation slides (PPTX, Keynote, Google Slides, or HTML), read and follow `SLIDES.md` (adjust path if placed in a subfolder). Choose the Talk or Report profile first and state it in your pre-build brief.
 ```
 
 **In `CLAUDE.md` (Claude Code):**
@@ -37,16 +41,16 @@ Before creating or modifying any presentation slides (PPTX, Keynote, Google Slid
 Always read and follow `SLIDES.md` before building or editing slide decks. Render slides to images and run the subtraction and visual QA pass in `SLIDES.md` before presenting the final deck.
 ```
 
-**In an explicit prompt (any AI coding or design agent — Codex, Gemini, Claude, etc.):**
+**In an explicit prompt (any AI coding or design agent):**
 ```text
-Read SLIDES.md first and follow all MUST/SHOULD rules for this deck. Use the [Live Talk / Pre-Read Work Report] profile, preserve all applicable evidence and source citations, and run the render-and-verify QA pass from SLIDES.md before finalizing.
+Read SLIDES.md first and follow all MUST/SHOULD rules for this deck. Use the [Talk / Report] profile, preserve all applicable evidence and source citations, and run the render-and-verify QA pass from SLIDES.md before finalizing.
 ```
 
 ## Files
 
-- [`SLIDES.md`](./SLIDES.md) — Complete slide rulebook, dual density profiles, archetypes, mandatory visual QA workflow, and before/after examples
-- [`README.md`](./README.md) — Installation and agent integration guide
-- [`LICENSE`](./LICENSE) — Creative Commons Attribution 4.0 International (CC BY 4.0)
+- [`SLIDES.md`](./SLIDES.md): Complete slide rulebook (profile selector, visual baseline, legibility floors, archetypes, delivery format, QA workflow, examples)
+- [`README.md`](./README.md): Installation and agent integration guide
+- [`LICENSE`](./LICENSE): Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 ## License
 

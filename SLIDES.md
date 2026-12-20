@@ -1,168 +1,138 @@
 # SLIDES.md
 
-An executable anti-slop design rulebook for AI coding and design agents creating **Scientific, Technical, and Work-Report Slide Decks** (16:9 PowerPoint, Keynote, Google Slides, or HTML).
+An executable anti-slop rulebook for AI coding and design agents building **scientific, technical, and work-report slide decks** (16:9 PPTX, Keynote, Google Slides, HTML).
 
-**Core stance:** Reject templated slideware, web-card clutter, meaningless decoration, prose walls, and fabricated numbers. Every slide must communicate one clear technical, scientific, or business claim backed by legible, verifiable evidence.
+**Core stance:** Reject templated slideware, web-card clutter, decoration, prose walls, and fabricated numbers. Every slide makes one clear claim backed by legible, verifiable evidence.
 
-**Constraint levels:**
-- **MUST / MUST NOT**: Non-negotiable requirement unless the user explicitly overrides it.
-- **SHOULD / SHOULD NOT**: Default baseline; deviate only when an explicit exception applies.
-- **MAY**: Optional refinement when it improves clarity.
+**Constraint levels:** **MUST / MUST NOT** = non-negotiable unless the user explicitly overrides. **SHOULD / SHOULD NOT** = default; deviate only for a stated exception. **MAY** = optional refinement.
 
-**Overarching exception rule:** Numeric defaults prevent visual bloat, not rigid quotas. Agents **MUST NOT** sacrifice scientific rigor, data integrity, brand requirements, or room legibility to satisfy a numeric target.
+**Overarching exception:** Numeric defaults prevent bloat, not set quotas. Agents **MUST NOT** sacrifice scientific rigor, data integrity, brand requirements, or room legibility to hit a number.
 
 ---
 
-## 1. Anti-Slop Bans & Data Provenance
+## 1. Profile Selector (Choose Before Building)
 
-*Scope: All slides in the deck.*
+**Selection rule:**
+1. If the user names a profile, use it.
+2. Otherwise infer **Talk** for spoken decks (conference, seminar, thesis defense, keynote, pitch) and **Report** for async or document-style decks (project review, R&D milestone, executive update, consulting-style brief, work report).
+3. If still ambiguous, choose **Report** for decks that will be sent and read alone, **Talk** otherwise.
+4. State the chosen profile and why in the pre-build brief (Section 7, step 1).
 
-- Agents **MUST NOT** use generic AI slide clichés unless explicitly requested: purple/neon gradients, glowing accents, glassmorphism boxes, decorative 3-column feature cards, stock clipart, or emojis as bullet/icon replacements.
-- Agents **MUST NOT** add decorative text or chrome clutter: uppercase eyebrow labels above titles (e.g., `KEY INSIGHT`, `OUR SOLUTION`), accent lines under titles, edge color stripes or full-width decorative bars, bottom "conclusion bands", traffic-light red/yellow/green status tables, default cream/beige backgrounds, meaningless decorative arrows, middle dots (`·`) as separators, or arrow symbols (`→`) in running prose.
-- Agents **MUST NOT** treat slides like web dashboards (nested rounded boxes, heavy drop shadows, pill-tag spam, fake KPI widgets) or style only one showcase slide while leaving the rest plain.
-- Agents **MUST NOT** fabricate data, sample sizes, p-values, benchmarks, or citations. Use **real user-supplied data** or **verifiable, explicitly cited public data**; record source provenance for every quantitative claim.
-- **Draft placeholders:** `[TBD: missing value]` or a visible `ILLUSTRATIVE — DATA NEEDED` marker **MAY** be used in working drafts only, and **MUST** be resolved or removed before final delivery.
-- **Teaching examples:** Clearly labeled fictional examples **MAY** be used solely for layout instruction or template demos, and **MUST NOT** enter real presentations as empirical findings.
-
----
-
-## 2. Accessibility, Canvas & Projection Legibility
-
-*Scope: All text, tables, charts, and diagrams.*
-
-- **Canonical 16:9 canvas & cross-format units:**
-  - **PowerPoint / Keynote / Google Slides:** Target `13.333 × 7.5 in` (16:9 widescreen) and specify typography in `pt`.
-  - **HTML slides:** Define a fixed base stage (`1920 × 1080 px`) with proportional viewport scaling and use `px` equivalents (at 1920×1080 on 13.333×7.5 in, `1 pt ≈ 2 px` at 144 ppi reference). **MUST NOT** mechanically mix raw `pt` and `px` values across formats.
-- **WCAG AA contrast:**
-  - Normal text and essential footers **MUST** achieve at least **4.5:1** contrast against their background.
-  - Large titles (`≥18pt` regular or `≥14pt` bold on 13.333×7.5 in) and essential graphical marks/axes **MUST** achieve at least **3:1** contrast.
-  - Agents **MUST NOT** use low-contrast light grays such as `#9CA3AF` on white (`#FFFFFF`, ~2.5:1) for readable text, axis labels, or footers. Use `#4B5563` or darker on white for secondary text; reserve lighter grays strictly for subtle gridlines or non-essential dividers.
-- **Non-color encoding:** Visual hierarchy and data encoding **MUST NOT** rely on color alone. Combine at least two cues (position, size, direct labels, line style, marker shape, or weight) for color-vision-deficient readers and grayscale handouts.
-- **Single-threshold font floors (13.333 × 7.5 in canvas):**
-  - **Body text:** Recommended `16–18pt` (Live Talk) or `14–16pt` (Pre-Read / Work Report); hard floor **`14pt`**.
-  - **Essential method / source footers:** Recommended `12–13pt`; hard floor **`12pt`**.
-  - **Non-critical appendix citations only:** Hard floor **`11pt`** (never use `11pt` for method details required to interpret a claim).
-- **Cut or split, never shrink:** When content overflows a slide, agents **MUST** tighten copy or split across two slides—**MUST NOT** shrink fonts below the hard floor to force a fit.
-- **Geometry floors:** Maintain outer slide margins **`≥0.5 in`**, minimum spacing **`≥0.3 in`** between distinct elements, and **MUST NOT** split a number from its unit across a line break (e.g., keep `48 h`, `10 nM`, `3.4x` together).
-- **Render-safe fonts:** Use fonts verified to exist in the target rendering environment (e.g., Arial, Helvetica, Calibri, Inter, Liberation Sans, Noto Sans CJK) so layout metrics stay consistent across platforms.
+| Parameter | **Talk** (live presentation) | **Report** (pre-read, work report) |
+|---|---|---|
+| Whitespace | ~35–45% open canvas | ~20–30%; avoid >35% dead space on dense data or summary slides |
+| Word budget | 40–60 words max per content slide, never a prose wall | Self-contained structured points, tables, callouts; still cut first-draft copy by 30–50%; no prose walls |
+| Body font | Recommended `18–20pt`, hard floor `14pt` | Recommended `14–16pt`, hard floor `14pt` |
+| Narrative arc | Assertion–evidence flow; ends on a substantive **Conclusions / Takeaways** slide, never a bare "Thank You" | **Executive Summary, answer first** (pyramid). Use SCQA internally only; **MUST NOT** print `Situation` or `Complication` as headers |
+| Decision slides | Optional | **MUST** include a Decision & Risk Audit (Section 5, archetype 5) |
+| Detail placement | Spoken narrative goes in **speaker notes**, not on the slide | Detail stays on the slide or in a labeled appendix; notes optional |
+| Pacing | ~1.5–2 min per slide | Readable in ~1–2 min per slide without a speaker |
 
 ---
 
-## 3. Density Profiles, Typography & Color Baselines
+## 2. Anti-Slop Bans & Data Provenance
 
-*Scope: Global deck styling and audience calibration.*
-
-### Dual Density Profiles (Choose Before Building)
-1. **Live Talk Profile (Default for scientific talks, seminars, defenses, keynotes):**
-   - Preserve **~35–40% open whitespace**; target concise, scannable body copy (~40–60 words max) at `16–18pt`.
-   - Put spoken commentary in the **speaker notes** field, never crammed onto the slide.
-   - End on a substantive **Conclusions / Takeaways** slide rather than a bare "Thank You" slide.
-2. **Pre-Read / Work-Report Profile (Default for technical & business work reports):**
-   - Self-contained, denser slides with **~20–30% whitespace** (avoid leaving >35% dead space on data-heavy report pages) and `14–16pt` body copy.
-   - Open with an **Executive Summary / Answer-First** slide (pyramid structure). Use SCQA (Situation–Complication–Question–Answer) as an internal structuring tool—**SHOULD NOT** print `Situation / Complication / Resolution` as literal slide headings.
-
-### Typography, Color & Layout Rhythm
-- **Typeface:** Use one clean sans-serif typeface throughout (monospace **MAY** be used for code, sequences, paths, and tabular identifiers). Avoid mixing serif and sans-serif unless an established brand template requires it.
-- **Default 3-tier type scale (13.333 × 7.5 in):** `26–32pt` assertion title, `18–20pt` sub-header or key callout, `14–18pt` body (plus `12pt` minimum footer when needed).
-- **Weight discipline:** Default to Regular (`400`) or Medium (`500`), capping routine emphasis at Semibold (`600`). *Exception:* Bold (`700`) **MAY** be used on titles or where projection distance or company templates require it.
-- **Color & semantic tokens:** Default to **~90% neutrals** (`bg-canvas`, `bg-surface`, `border-subtle`, `text-primary`, `text-secondary`) plus **one primary accent** (`accent-primary`). *Exception:* Multi-series scientific plots **MAY** use a colorblind-safe categorical palette (e.g., Okabe–Ito or Paul Tol), and corporate work reports **MAY** follow an established brand template.
-- **Layout rhythm:** Agents **SHOULD NOT** repeat the exact same body layout treatment across 3 or more consecutive slides with different content, while keeping title position, footer placement, and outer grid locked across the deck.
+- **MUST NOT** use AI slide clichés unless requested: purple or neon gradients, glows, glassmorphism, decorative 3-column feature cards, stock clipart, emojis as bullets or icons.
+- **MUST NOT** add chrome clutter: uppercase eyebrow labels above titles (`KEY INSIGHT`), accent lines under titles, edge stripes or full-width decorative bars, bottom "conclusion bands", traffic-light red/yellow/green tables, cream or beige default backgrounds, decorative arrows, middle dots (`·`) as separators, or arrow symbols in running prose.
+- **MUST NOT** style slides like web dashboards (nested rounded boxes, heavy shadows, pill-tag spam, fake KPI widgets) or style one showcase slide and leave the rest plain.
+- **MUST NOT** fabricate data, sample sizes, p-values, benchmarks, or citations. Use **user-supplied data** or **verifiable public data with an explicit citation**; record the source for every quantitative claim.
+- **Draft placeholders:** `[TBD: missing value]` or a visible `ILLUSTRATIVE, DATA NEEDED` marker **MAY** appear in working drafts only and **MUST** be resolved or removed before final delivery.
+- **Teaching examples:** Clearly labeled fictional data **MAY** be used only to demonstrate layout, and **MUST NOT** appear in real presentations as findings.
 
 ---
 
-## 4. Titles, Scientific Evidence & Charts
+## 3. Visual Baseline: White Canvas, Neutrals, One Accent
 
-*Scope: Data, benchmark, method, and business-decision slides.*
-
-- **Assertion titles & Ghost-Deck test:**
-  - Content slides **SHOULD** state their single takeaway conclusion as a full sentence in the title (no generic `Results` labels, no `Label:` prefixes).
-  - Reading all slide titles in sequence **SHOULD** tell the complete argument (the **ghost-deck test**). Sibling slides in the same section **SHOULD** share a parallel grammatical form.
-- **Evidence integrity (where applicable):**
-  - Visual simplification **MUST NOT** remove the evidence required to interpret the claim honestly. Where applicable to the claim being made, data and benchmark slides **MUST** retain:
-    - Sample size (`n`) or evaluation set size
-    - Uncertainty (SD, SEM, 95% CI, IQR, or error bars)
-    - Statistical test or decision threshold when claiming significance or superiority
-    - Key boundary conditions, negative findings, or limitations
-    - Concise method, assay, or dataset provenance in a readable footer (`≥12pt`, ≥4.5:1 contrast)
-  - Tighten first-draft filler prose by **~30–50%** without cutting caveats, units, or essential method context.
-- **Charts & figures:**
-  - Every chart slide **MUST** state a clear `so-what` takeaway.
-  - Use **native editable charts** when PowerPoint supports the chart type cleanly (bar, line, scatter). For specialized scientific plots without native equivalents (volcano, violin, Kaplan–Meier, heatmaps, sequence logos), export as **vector (SVG/EMF)** or **≥300 dpi PNG** with concise alt text.
-  - Remove chartjunk (no 3D effects, heavy shadows, or redundant gridlines); mute comparators to neutral grays and apply `accent-primary` to the focal series.
-  - Prefer direct series labels over detached legends when showing ≤4 series. Label every axis with exact units, use full-scale axes for bounded metrics, and explicitly annotate any truncated or log-scaled axis.
+- **Default canvas for scientific and technical decks:** clean white (`#FFFFFF`, token `bg-canvas`), ~90% neutral grays (`bg-surface`, `border-subtle`, `text-primary`, `text-secondary`), and **one primary accent** (`accent-primary`) reserved for the focal element.
+- **MUST NOT** default to dark mode or neon-on-dark. Use dark slides **only** when the user explicitly requests them or a dark-room brand template requires them.
+- **Two color exceptions only:** (a) colorblind-safe categorical palettes (Okabe–Ito or Paul Tol) for multi-series scientific plots; (b) an established corporate brand template for business work reports.
+- **Typeface:** one clean sans-serif throughout (monospace **MAY** be used for code, sequences, paths, identifiers). Do not mix serif and sans unless a brand template requires it.
+- **Weight:** default Regular (`400`) or Medium (`500`); routine emphasis Semibold (`600`). Bold (`700`) **MAY** be used on titles (`26–32pt`) or where projection distance or a brand template requires it.
+- **Type scale (13.333 × 7.5 in):** title `26–32pt`; sub-header or key callout `18–24pt`; body per profile; footers per Section 4.
+- **Layout rhythm:** **SHOULD NOT** repeat the same body layout on 3 or more consecutive slides with different content, while keeping title position, footer placement, and outer grid locked across the deck.
 
 ---
 
-## 5. High-Frequency Slide Archetypes
+## 4. Accessibility, Canvas & Legibility
 
-*Scope: Structural defaults for recurring scientific, technical, and work-report slides.*
-
-1. **Executive Summary / Answer-First Slide (Work Reports):**
-   - Top recommendation/decision in the title; 3–4 structured supporting pillars below with quantified impact and explicit next gate.
-2. **Assertion–Evidence Data Slide (Scientific & Technical Results):**
-   - Top: One-sentence conclusion title. Left (~60%): Clean primary figure with units and error bars. Right (~35%): 2–3 compact quantitative callouts plus explicit limitation. Bottom: Method/source footer (`≥12pt`).
-3. **Method / Pipeline Architecture Slide:**
-   - Clean left-to-right flow (≤5–6 stages) with explicit inputs/outputs; highlight only the novel step in `accent-primary`; avoid nested decorative boxes.
-4. **Benchmark / Comparison Table Slide:**
-   - Tabular numerals, right-aligned numbers, left-aligned labels, zero vertical gridlines; subtle neutral tint on target row; dataset/split/metric footer.
-5. **Decision & Risk-Audit Slide (Technical & Business Work Reports):**
-   - Concrete recommendation, strongest alternative considered, quantified failure threshold or base vs. stress case, and clear owners/gates.
-
----
-
-## 6. Agent Workflow & Mandatory Visual QA
-
-*Scope: Execution loop for AI coding and design agents.*
-
-Agents **MUST NOT** ship draft 1 without verification.
-
-1. **Pre-Build Brief:** Confirm audience, decision/goal, profile (`Live Talk` vs. `Pre-Read / Work Report`), duration (~1.5–2 min/slide for live talks), and delivery format (`PPTX` / `PDF` / `HTML`). For decks >10 slides, confirm the title-only outline before generating slides.
-2. **Optional Gated Mode (High-Stakes Decks):** For thesis defenses, grant pitches, and board/executive reviews, pause after (a) outline approval and (b) 1 sample content slide approval before producing the full deck.
-3. **Scale-Matched Exploration:**
-   - *Routine slide / quick edit:* **1–2** focused drafts.
-   - *Master template or key result slide:* **3–5** distinct layout options.
-   - *High-stakes flagship deck:* **5–8** visual directions for the master template, then apply consistently.
-4. **Stress-Test Edge Cases:** Test layouts against the longest title, long gene/chemical/module names, multi-series legends, and missing values.
-5. **Render & Verify (Mandatory Visual QA):**
-   - **MUST** render every slide to images (e.g., LibreOffice → PDF → `pdftoppm -r 150` for PPTX, or headless browser screenshots for HTML) and visually inspect every rendered page.
-   - Check in order: (1) text overflow/clipping and element overlap, (2) margins (`≥0.5 in`) and gaps (`≥0.3 in`), (3) cross-slide alignment consistency across same-type slides, (4) leftover placeholder grep (`TBD`, `TODO`, `Lorem`, `ILLUSTRATIVE`), and (5) WCAG AA contrast and legibility.
-   - After any fix, **re-render and re-inspect** affected slides on a fresh-eye pass.
-
-### Subtraction & QA Prompt (Use After Draft 1)
-> Audit this deck against `SLIDES.md`. Run a subtraction and visual QA pass: test the ghost-deck flow (titles only), remove filler copy, eyebrow labels, title underlines, decorative boxes, emojis, and gradients. Render every slide to PNG and inspect for overflow, overlap, margin/gap violations, and leftover placeholders. Verify WCAG AA contrast (no light gray text on white), hard font floors (`≥14pt` body, `≥12pt` essential footers), and confirm all applicable evidence (`n`, uncertainty, limitations, axis units, and method footers) remains intact.
+- **Canonical canvas and units:**
+  - PPTX, Keynote, Google Slides: `13.333 × 7.5 in`, typography in `pt`.
+  - HTML: fixed `1920 × 1080 px` stage scaled proportionally, typography in `px` (`1 pt = 2 px` at this stage). **MUST NOT** mix raw `pt` and `px` values.
+- **WCAG AA contrast:** normal text and essential footers **MUST** reach `≥4.5:1`; large titles (`≥18pt` regular or `≥14pt` bold) and essential graphical marks or axes **MUST** reach `≥3:1`. **MUST NOT** use `#9CA3AF` or similar light grays on white for readable text; use `#4B5563` or darker. Light grays are for gridlines and dividers only.
+- **Non-color encoding:** **MUST NOT** rely on color alone; pair it with a second cue (position, size, direct label, line style, marker shape, weight).
+- **Font floors (single thresholds):**
+  - Body: hard floor `14pt` (recommended size per profile).
+  - Essential method or source footers: recommended `12–13pt`, hard floor `12pt`.
+  - `11pt`: appendix-only, non-critical citations. Never for method details needed to interpret a claim.
+- **Cut or split, never shrink:** on overflow, tighten copy or split the slide. **MUST NOT** shrink below a floor.
+- **Geometry floors:** outer margin `≥0.5 in`; gap between distinct elements `≥0.3 in`; **MUST NOT** split a number from its unit across lines (keep `48 h`, `10 nM`, `3.4x` together).
+- **Render-safe fonts:** use fonts present in the rendering environment (Arial, Helvetica, Calibri, Inter, Liberation Sans, Noto Sans CJK).
 
 ---
 
-## 7. Before / After Examples
+## 5. Titles, Evidence, Charts & Archetypes
 
-> **Note:** The following examples use entirely fictional data solely to demonstrate layout and information hierarchy. They are not empirical claims.
+- **Assertion titles:** content slides **SHOULD** state one takeaway as a full-sentence title (no bare `Results` labels, no `Label:` prefixes). **Ghost-deck test:** the titles read in sequence **SHOULD** tell the whole argument; sibling titles **SHOULD** share grammatical form.
+- **Evidence integrity (where applicable):** simplification **MUST NOT** remove the evidence needed to interpret the claim. Keep what the claim requires: sample size (`n`) or eval-set size; uncertainty (SD, SEM, 95% CI, IQR, error bars); statistical test or decision threshold when claiming significance or superiority; boundary conditions, negative findings, limitations; concise method or dataset provenance in a readable footer. Not every results slide has all of these; omit only what does not exist for that claim.
+- **Charts and figures:**
+  - Every chart slide **MUST** state its so-what.
+  - Standard bar, line, scatter: **native editable charts**. Specialized scientific plots (volcano, violin, Kaplan–Meier, heatmap, sequence logo): **vector (SVG or EMF)** or **≥300 dpi PNG**, with alt text.
+  - No 3D, heavy shadows, or redundant gridlines. Mute comparators to neutral gray; apply `accent-primary` to the focal series.
+  - Direct labels for ≤4 series; label axes with units; full-scale axes for bounded metrics; explicitly annotate any truncated or log axis.
 
-### Example 1 — Experimental Result Slide (Live Talk Profile)
+**Archetypes (structural defaults):**
+1. **Executive Summary (Report):** recommendation in the title; 3–4 supporting pillars with quantified impact; explicit next gate.
+2. **Assertion–Evidence Data Slide:** conclusion title; left ~60% primary figure with units and error bars; right ~35% two or three quantitative callouts plus one limitation; method footer.
+3. **Method / Pipeline Slide:** left-to-right flow, ≤5–6 stages, explicit inputs and outputs; highlight only the novel step in `accent-primary`; no nested decorative boxes.
+4. **Benchmark / Comparison Table:** tabular numerals, right-aligned numbers, left-aligned labels, no vertical gridlines, subtle neutral tint on the target row, dataset/split/metric footer.
+5. **Decision & Risk Audit (Report):** recommendation; strongest alternative considered; quantified failure threshold, or base case vs. stress case; owners and gates.
 
-**Before (AI slop):**
-- Title: `EXPERIMENTAL RESULTS` (with eyebrow `BREAKTHROUGH PERFORMANCE`, title underline, and purple gradient banner)
-- Body: 3 shadowed rounded cards with emojis and prose paragraphs ("Our novel candidate shows remarkable efficacy!")
-- Missing: Sample size, variance, statistical test, negative timepoint, and assay context
+---
 
-**After (`SLIDES.md` applied):**
+## 6. Delivery Format
+
+- **Default: editable native PPTX** (`pptxgenjs` or `python-pptx`) using native text, shapes, tables, and charts.
+- **Single-file `1920 × 1080 px` HTML** (Slidev or self-contained HTML) when the deck needs live code, interactive demos, or browser delivery.
+- **MUST NOT** deliver image-only PPTX (whole slides rendered as flat images) unless the user explicitly asks for image slides.
+
+---
+
+## 7. Agent Workflow & Mandatory Visual QA
+
+Agents **MUST NOT** ship draft 1 unverified.
+
+1. **Pre-build brief:** audience, decision or goal, **profile and why**, duration, delivery format. For decks >10 slides, confirm a title-only outline before building.
+2. **Default flow is streamlined** (brief, outline if >10 slides, build, QA). **Optional 2-Gate Mode** for thesis defenses, grant pitches, and board or executive reviews: pause after (a) outline approval and (b) approval of 1 sample slide, then build the full deck.
+3. **Exploration scale:** routine slide, 1–2 drafts; master template or key result slide, 3–5 layouts; flagship deck, 5–8 directions for the master, then apply consistently.
+4. **Stress-test edge cases:** longest title, long gene or chemical names, 8-series legends, missing values.
+5. **Render and verify (mandatory):** render every slide to images (PPTX: LibreOffice to PDF, then `pdftoppm -r 150`; HTML: headless-browser screenshots) and inspect every page for: (1) overflow, clipping, overlap; (2) margins and gaps; (3) alignment across same-type slides; (4) leftover placeholders (grep `TBD`, `TODO`, `Lorem`, `ILLUSTRATIVE`); (5) contrast and legibility. After any fix, **re-render and re-inspect** the affected slides.
+
+**Subtraction and QA prompt (use after draft 1):**
+> Audit this deck against SLIDES.md. Confirm the profile choice. Run the ghost-deck test on titles only. Remove filler copy, eyebrow labels, title underlines, decorative boxes, emojis, gradients. Render every slide to PNG and inspect for overflow, overlap, margin and gap violations, and placeholders. Verify contrast, font floors (body 14pt, essential footers 12pt), and that all applicable evidence (n, uncertainty, limitations, axis units, method footers) remains.
+
+---
+
+## 8. Before / After Examples
+
+> The examples below use entirely fictional data solely to demonstrate layout and information hierarchy. They are not empirical claims.
+
+### Example 1: Experimental result slide (Talk)
+
+**Before (slop):** title `EXPERIMENTAL RESULTS` with eyebrow, underline, purple gradient banner; three shadowed emoji cards with prose ("Our novel candidate shows remarkable efficacy!"); no sample size, variance, test, or assay context.
+
+**After:**
 - **Title (`28pt`, Medium, `#111827`):** `Lead siRNA-42 achieved 84% target knockdown at 48 h, with partial rebound by Day 7`
-- **Left (60%, flat chart):** Neutral gray bars for Scrambled and siRNA-19; `accent-primary` (`#1D4ED8`) for siRNA-42; error bars = SD; y-axis labeled `Relative mRNA (% of vehicle)`
-- **Right (35%, open whitespace):**
-  - `84%` — knockdown at 48 h (`p = 0.002` vs. scrambled)
-  - `n = 6` — biological replicates per group
-  - `Limitation:` Single cell line (HepG2); off-target RNA-seq pending
-- **Footer (`12pt`, `#4B5563` on `#FFFFFF`, contrast 7.5:1):** `Assay: RT-qPCR normalized to ACTB; two-sided Mann–Whitney U test; 10 nM lipid transfection.`
+- **Left (60%):** gray bars for Scrambled and siRNA-19, `accent-primary` for siRNA-42; error bars = SD; y-axis `Relative mRNA (% of vehicle)`
+- **Right (35%, open whitespace):** `84%` knockdown at 48 h (`p = 0.002` vs. scrambled); `n = 6` biological replicates per group; limitation: single cell line (HepG2), off-target RNA-seq pending
+- **Footer (`12pt`, `#4B5563` on white):** `Assay: RT-qPCR normalized to ACTB; two-sided Mann–Whitney U test; 10 nM lipid transfection.`
+- **Speaker notes:** the spoken explanation of the assay and rebound.
 
-### Example 2 — Technical & Business Work-Report Slide (Pre-Read Profile)
+### Example 2: Benchmark and decision slide (Report)
 
-**Before (AI slop):**
-- Title: `Q3 PIPELINE BENCHMARK` with neon border, 3D bar chart, detached 6-item legend, bolded cells everywhere, traffic-light red/green table, and `#9CA3AF` footnote.
+**Before (slop):** title `Q3 PIPELINE BENCHMARK` with neon border, 3D bars, detached 6-item legend, traffic-light table, `#9CA3AF` footnote.
 
-**After (`SLIDES.md` applied):**
-- **Title (`26pt`, Semibold, `#111827`):** `Switching to the CPU-only scorer cuts inference cost 68% while matching GPU accuracy`
-- **Top-left (60%, clean 4-column table):** Tabular numerals, right-aligned metrics (`AUROC`, `Runtime / 1k seqs`, `Monthly Cost`), zero vertical gridlines, subtle neutral row tint on CPU-only scorer.
-- **Top-right (35%, decision audit):**
-  - `Recommendation:` Migrate batch scoring in Q4
-  - `Strongest alternative:` Keep A100 spot instances (3.1x higher cost, 20% faster peak burst)
-  - `Failure threshold:` Revert if P99 latency exceeds 12 min/batch
-- **Footer (`12pt`, `#4B5563` on `#FFFFFF`):** `Eval: Held-out human CDS (n = 4,200, 5-fold CV, mean ± SD); 16-core Xeon vs. single A100; non-mammalian genomes untested.`
+**After:**
+- **Title (`26pt`, Semibold):** `Switching to the CPU-only scorer cuts inference cost 68% while matching GPU accuracy`
+- **Left (60%):** 4-column table, tabular numerals, right-aligned metrics (AUROC, runtime per 1k sequences, monthly cost), no vertical gridlines, neutral tint on the CPU-only row
+- **Right (35%, decision audit):** recommendation, migrate batch scoring in Q4; strongest alternative, keep A100 spot instances (3.1x cost, 20% faster peak burst); failure threshold, revert if P99 latency exceeds 12 min per batch
+- **Footer (`12pt`, `#4B5563`):** `Eval: held-out human CDS (n = 4,200, 5-fold CV, mean ± SD); 16-core Xeon vs. single A100; non-mammalian genomes untested.`
