@@ -33,7 +33,7 @@ An executable anti-slop rulebook for AI coding and design agents building **scie
 ## 2. Anti-Slop Bans & Data Provenance
 
 - **MUST NOT** use AI slide clichés unless requested: decorative gradients (purple, neon, or similar), glows, glassmorphism, decorative 3-column feature cards, stock clipart, emojis as bullets or icons.
-- **MUST NOT** add chrome clutter: uppercase eyebrow labels above titles (`KEY INSIGHT`), accent lines under titles, edge stripes or full-width decorative bars, bottom "conclusion bands", traffic-light red/yellow/green tables, cream or beige default backgrounds, **decorative arrows** (functional flow connectors in pipeline or flow diagrams are allowed), or **arrow symbols as lazy prose shorthand** (scientific reactions and pathways such as `A → B` are allowed).
+- **MUST NOT** add chrome clutter: uppercase eyebrow labels above titles (`KEY INSIGHT`), accent lines under titles, edge stripes or full-width decorative bars, bottom "conclusion bands", traffic-light red/yellow/green tables, cream or beige default backgrounds, or **arrow symbols as lazy prose shorthand** in body sentences (clean directional arrows **SHOULD** be used in flowcharts and pipeline diagrams, and scientific reactions/pathways such as `A → B` are allowed).
 - **SHOULD NOT** use middle dots (`·`) as separators in body prose; clean academic footers such as `Author · Lab · 2026` are allowed.
 - **MUST NOT** style slides like web dashboards (nested rounded boxes, heavy shadows, pill-tag spam, fake KPI widgets) or style one showcase slide and leave the rest plain.
 - **MUST NOT** fabricate data, sample sizes, p-values, benchmarks, or citations. Use **user-supplied data** or **verifiable public data with an explicit citation**; record the source for every quantitative claim.
@@ -90,7 +90,7 @@ An executable anti-slop rulebook for AI coding and design agents building **scie
 **Archetypes (structural defaults):**
 1. **Executive Summary (Report):** recommendation in the title; 3–4 supporting pillars with quantified impact; explicit next gate.
 2. **Assertion–Evidence Data Slide:** conclusion title; left ~60% primary figure with units and error bars; right ~35% two or three quantitative callouts plus one limitation; method footer.
-3. **Method / Pipeline Slide:** left-to-right flow, ≤5–6 stages, explicit inputs and outputs; highlight only the novel step in `accent-primary`; no nested decorative boxes.
+3. **Method / Pipeline Slide:** left-to-right flow, ≤5–6 stages connected by clean directional arrows, explicit inputs and outputs; highlight only the novel step in `accent-primary`; no nested decorative boxes.
 4. **Benchmark / Comparison Table:** tabular numerals, right-aligned numbers, left-aligned labels, no vertical gridlines, subtle neutral tint on the target row, dataset/split/metric footer.
    - Table caps: Talk ≤4–5 columns × ≤5–6 rows; Report ≤6–7 columns × ≤8–10 rows; split larger tables or move them to the appendix.
    - Cell font floor: `≥14pt` (`≥12pt` only for dense Report tables where splitting destroys the comparison).
