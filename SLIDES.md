@@ -8,6 +8,8 @@ An executable anti-slop rulebook for AI coding and design agents building **scie
 
 **Overarching exception:** Numeric defaults prevent bloat, not set quotas. Agents **MUST NOT** sacrifice scientific rigor, data integrity, brand requirements, or room legibility to hit a number.
 
+**Rule precedence:** For presentation slides, this rulebook governs conflicting requirements and defaults in [DESIGN.md](https://github.com/LyuWeiBio/design-rules/blob/main/DESIGN.md); non-conflicting Core Rules remain applicable. Apply exactly one profile. Explicit scoped exceptions govern only their stated roles and conditions; MUST floors and caps are binding, while recommended ranges and whitespace targets are SHOULD guidance unless expressly stated otherwise. Record any user-approved override and its scope; never sacrifice evidence integrity or accessibility.
+
 ---
 
 ## 1. Profile Selector (Choose Before Building)
